@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pirate Token Law of Large Numbers — Chest Simulator</title>
+  <title>Pirate Token & Gold Skin Law of Large Numbers — Chest Simulator</title>
   <style>
     :root {
       --bg-deep: #0b1320;
@@ -34,7 +34,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
@@ -92,21 +92,27 @@
       font-size: 0.92rem;
     }
 
-    .prob-control input[type="number"] {
-      width: 78px;
-      padding: 7px 9px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: var(--bg-deep);
-      color: var(--accent-gold-bright);
-      font-weight: 700;
-      font-size: 0.95rem;
+    .choice-group {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .prob-control input[type="range"] {
-      width: 130px;
-      accent-color: var(--accent-gold);
-      cursor: pointer;
+    .choice-btn {
+      background: var(--bg-deep);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .choice-btn.active {
+      background: rgba(245, 183, 39, 0.2);
+      color: var(--accent-gold-bright);
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 14px rgba(245, 183, 39, 0.2);
     }
 
     .btn-group {
@@ -118,9 +124,9 @@
     button {
       border: none;
       border-radius: 9px;
-      padding: 9px 14px;
+      padding: 9px 13px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
     }
@@ -158,6 +164,16 @@
     .btn-mega {
       background: linear-gradient(180deg, #38bdf8, #0284c7);
       color: #041524;
+    }
+
+    .btn-ultra {
+      background: linear-gradient(180deg, #c084fc, #7e22ce);
+      color: #ffffff;
+    }
+
+    .btn-million {
+      background: linear-gradient(180deg, #fb7185, #be123c);
+      color: #ffffff;
     }
 
     .btn-reset {
@@ -246,7 +262,7 @@
       padding: 6px 14px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       animation: popIn 0.24s ease;
     }
 
@@ -312,7 +328,7 @@
     }
 
     .stat-value {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 800;
       margin-top: 2px;
       color: #fff;
@@ -376,25 +392,33 @@
   <div class="container">
     <header>
       <div class="eyebrow">Law of Large Numbers • Pirate Loot Visualizer</div>
-      <h1>Pirate Token Chest Chance Simulator</h1>
+      <h1>Pirate Token & Gold Skin Chance Simulator</h1>
       <p class="subtitle">
-        Set the true chance of finding a <strong>Pirate Token</strong> inside each treasure chest, watch chests pop open with animation, and compare your observed token rate against the true probability as you open 1, 50, 1,000, or 10,000 chests at a time.
+        Choose between the <strong>Token (0.000727%)</strong> or <strong>Gold Skin (0.000128%)</strong> drop chance, watch chests animate open, and open 1, 50, 1,000, 10,000, 100,000, or 1,000,000 chests at a time.
       </p>
     </header>
 
     <section class="controls-bar" aria-label="Simulation Controls">
       <div class="prob-control">
-        <label for="tokenProbInput">True Pirate Token Chance (%):</label>
-        <input id="tokenProbInput" type="number" min="0" max="100" step="0.5" value="25" />
-        <input id="tokenProbSlider" type="range" min="0" max="100" step="0.5" value="25" />
+        <label>Select Drop Chance:</label>
+        <div class="choice-group" role="group" aria-label="Drop Chance Options">
+          <button id="tokenChanceBtn" class="choice-btn active" type="button">
+            🪙 Token: 0.000727%
+          </button>
+          <button id="goldSkinChanceBtn" class="choice-btn" type="button">
+            ✨ Gold Skin: 0.000128%
+          </button>
+        </div>
       </div>
 
       <div class="btn-group">
-        <button id="openOneBtn" class="btn-primary" type="button">Open 1 Chest</button>
-        <button id="openFiftyBtn" class="btn-secondary" type="button">Open 50 Chests</button>
-        <button id="openThousandBtn" class="btn-bulk" type="button">Open 1,000 Chests</button>
-        <button id="openTenThousandBtn" class="btn-mega" type="button">Open 10,000 Chests</button>
-        <button id="resetBtn" class="btn-reset" type="button">Reset Voyage</button>
+        <button id="openOneBtn" class="btn-primary" type="button">Open 1</button>
+        <button id="openFiftyBtn" class="btn-secondary" type="button">Open 50</button>
+        <button id="openThousandBtn" class="btn-bulk" type="button">Open 1,000</button>
+        <button id="openTenThousandBtn" class="btn-mega" type="button">Open 10,000</button>
+        <button id="openHundredThousandBtn" class="btn-ultra" type="button">Open 100,000</button>
+        <button id="openMillionBtn" class="btn-million" type="button">Open 1,000,000</button>
+        <button id="resetBtn" class="btn-reset" type="button">Reset</button>
       </div>
     </section>
 
@@ -430,46 +454,71 @@
             <div id="totalChestsEl" class="stat-value">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Pirate Tokens</div>
-            <div id="totalTokensEl" class="stat-value">0</div>
+            <div id="hitLabelEl" class="stat-label">Tokens Found</div>
+            <div id="totalHitsEl" class="stat-value">0</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">Observed Rate</div>
-            <div id="observedRateEl" class="stat-value">0.0%</div>
+            <div id="observedRateEl" class="stat-value">0.000000%</div>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="chart-header">
-          <div class="chart-title">Pirate Token Percentage Over Chests Opened</div>
+          <div class="chart-title">Drop Rate Over Chests Opened</div>
           <div class="legend">
             <span><i class="line-sample" style="background: #2dd4bf;"></i> Observed %</span>
             <span><i class="line-sample" style="background: #f5b727;"></i> True Chance %</span>
           </div>
         </div>
-        <canvas id="lawChart" width="600" height="310"></canvas>
+        <canvas id="lawChart" width="640" height="310"></canvas>
         <div class="status-footer">
           <span id="lastBatchSummary">No chests opened yet.</span>
-          <span id="trueChanceLabel">True Chance: 25.0%</span>
+          <span id="trueChanceLabel">True Chance: 0.000727%</span>
         </div>
       </div>
     </section>
   </div>
 
   <script>
-    const probInput = document.getElementById("tokenProbInput");
-    const probSlider = document.getElementById("tokenProbSlider");
+    const CHANCE_OPTIONS = {
+      token: {
+        id: "token",
+        name: "Pirate Token",
+        singular: "Pirate Token",
+        plural: "Tokens Found",
+        emoji: "🪙",
+        pct: 0.000727,
+        prob: 0.000727 / 100
+      },
+      goldSkin: {
+        id: "goldSkin",
+        name: "Gold Skin",
+        singular: "Gold Skin",
+        plural: "Gold Skins Found",
+        emoji: "✨",
+        pct: 0.000128,
+        prob: 0.000128 / 100
+      }
+    };
+
+    const tokenChanceBtn = document.getElementById("tokenChanceBtn");
+    const goldSkinChanceBtn = document.getElementById("goldSkinChanceBtn");
+
     const openOneBtn = document.getElementById("openOneBtn");
     const openFiftyBtn = document.getElementById("openFiftyBtn");
     const openThousandBtn = document.getElementById("openThousandBtn");
     const openTenThousandBtn = document.getElementById("openTenThousandBtn");
+    const openHundredThousandBtn = document.getElementById("openHundredThousandBtn");
+    const openMillionBtn = document.getElementById("openMillionBtn");
     const resetBtn = document.getElementById("resetBtn");
 
     const chestArena = document.getElementById("chestArena");
     const lootBadge = document.getElementById("lootBadge");
     const totalChestsEl = document.getElementById("totalChestsEl");
-    const totalTokensEl = document.getElementById("totalTokensEl");
+    const hitLabelEl = document.getElementById("hitLabelEl");
+    const totalHitsEl = document.getElementById("totalHitsEl");
     const observedRateEl = document.getElementById("observedRateEl");
     const lastBatchSummary = document.getElementById("lastBatchSummary");
     const trueChanceLabel = document.getElementById("trueChanceLabel");
@@ -477,26 +526,31 @@
     const canvas = document.getElementById("lawChart");
     const ctx = canvas.getContext("2d");
 
-    // Simulation state
-    let trueProbability = 0.25; // 0 to 1
+    let activeOption = CHANCE_OPTIONS.token;
     let chestsOpened = 0;
-    let tokensFound = 0;
-    // Store sampled points so large runs stay fast and smooth
-    let historyPoints = []; // { x: chestNumber, y: observedPct }
+    let hitsFound = 0;
+    let historyPoints = [];
     let isAnimating = false;
+    let activeTimer = null;
 
-    function clampPercent(val) {
-      const num = parseFloat(val);
-      if (Number.isNaN(num)) return 25;
-      return Math.min(100, Math.max(0, num));
-    }
+    function selectChanceOption(key) {
+      if (isAnimating) return;
+      activeOption = CHANCE_OPTIONS[key];
+      tokenChanceBtn.classList.toggle("active", key === "token");
+      goldSkinChanceBtn.classList.toggle("active", key === "goldSkin");
+      hitLabelEl.textContent = activeOption.plural;
+      trueChanceLabel.textContent = `True Chance: ${activeOption.pct.toFixed(6)}%`;
 
-    function syncProbability(rawValue) {
-      const pct = clampPercent(rawValue);
-      trueProbability = pct / 100;
-      probInput.value = pct;
-      probSlider.value = pct;
-      trueChanceLabel.textContent = `True Chance: ${pct.toFixed(1)}%`;
+      // Reset run when switching item drop table so stats stay accurate to the chosen item
+      chestsOpened = 0;
+      hitsFound = 0;
+      historyPoints = [];
+      totalChestsEl.textContent = "0";
+      totalHitsEl.textContent = "0";
+      observedRateEl.textContent = "0.000000%";
+      lastBatchSummary.textContent = `Switched to ${activeOption.name} (${activeOption.pct.toFixed(6)}%).`;
+      chestArena.classList.remove("opening", "open");
+      lootBadge.innerHTML = `<span class="loot-pill empty">Ready to hunt ${activeOption.name}</span>`;
       drawChart();
     }
 
@@ -517,9 +571,9 @@
       }
     }
 
-    function updateLootVisual(gotToken, labelOverride = null) {
+    function updateLootVisual(gotHit, labelOverride = null) {
       chestArena.classList.remove("opening", "open");
-      void chestArena.offsetWidth; // trigger reflow
+      void chestArena.offsetWidth;
       chestArena.classList.add("opening");
 
       setTimeout(() => {
@@ -527,123 +581,129 @@
         chestArena.classList.add("open");
 
         if (labelOverride) {
-          lootBadge.innerHTML = `<span class="loot-pill token">🏴‍☠️ ${labelOverride}</span>`;
-          spawnGoldParticles(14);
-        } else if (gotToken) {
-          lootBadge.innerHTML = `<span class="loot-pill token">🪙 Pirate Token Found!</span>`;
-          spawnGoldParticles(10);
+          lootBadge.innerHTML = `<span class="loot-pill token">${activeOption.emoji} ${labelOverride}</span>`;
+          if (gotHit) spawnGoldParticles(14);
+        } else if (gotHit) {
+          lootBadge.innerHTML = `<span class="loot-pill token">${activeOption.emoji} ${activeOption.singular} Found!</span>`;
+          spawnGoldParticles(12);
         } else {
           lootBadge.innerHTML = `<span class="loot-pill empty">🪵 Just Seaweed & Splinters</span>`;
         }
-      }, 170);
+      }, 140);
     }
 
     function recordPoint(xVal, yVal) {
-      // Keep chart array manageable even after hundreds of thousands of chests
-      if (historyPoints.length < 1500) {
+      if (historyPoints.length < 1600) {
         historyPoints.push({ x: xVal, y: yVal });
       } else {
-        // Thin older points slightly while preserving recent ones
         historyPoints = historyPoints.filter((_, idx) => idx % 2 === 0);
         historyPoints.push({ x: xVal, y: yVal });
       }
     }
 
-    function openChests(count, animateVisual = true, batchTracker = null) {
-      let batchTokens = 0;
+    function openChests(count, animateSingleVisual = true, batchTracker = null) {
+      let batchHits = 0;
+      const p = activeOption.prob;
 
       for (let i = 0; i < count; i++) {
         chestsOpened += 1;
-        const hit = Math.random() < trueProbability;
-        if (hit) {
-          tokensFound += 1;
-          batchTokens += 1;
+        if (Math.random() < p) {
+          hitsFound += 1;
+          batchHits += 1;
         }
-        const obsPct = (tokensFound / chestsOpened) * 100;
+        const obsPct = (hitsFound / chestsOpened) * 100;
         recordPoint(chestsOpened, obsPct);
       }
 
       if (batchTracker) {
-        batchTracker.tokens += batchTokens;
+        batchTracker.hits += batchHits;
         batchTracker.opened += count;
       }
 
-      const currentPct = chestsOpened > 0 ? (tokensFound / chestsOpened) * 100 : 0;
+      const currentPct = chestsOpened > 0 ? (hitsFound / chestsOpened) * 100 : 0;
       totalChestsEl.textContent = chestsOpened.toLocaleString();
-      totalTokensEl.textContent = tokensFound.toLocaleString();
-      observedRateEl.textContent = `${currentPct.toFixed(1)}%`;
+      totalHitsEl.textContent = hitsFound.toLocaleString();
+      observedRateEl.textContent = `${currentPct.toFixed(6)}%`;
 
       if (count === 1 && !batchTracker) {
-        lastBatchSummary.textContent = `Opened 1 chest: ${batchTokens === 1 ? "1 Pirate Token!" : "no token."}`;
-        if (animateVisual) updateLootVisual(batchTokens === 1);
+        lastBatchSummary.textContent = `Opened 1 chest: ${batchHits === 1 ? `1 ${activeOption.singular}!` : "no drop."}`;
+        if (animateSingleVisual) updateLootVisual(batchHits === 1);
       } else if (batchTracker) {
-        const batchRate = ((batchTracker.tokens / batchTracker.opened) * 100).toFixed(1);
-        lastBatchSummary.textContent = `Last batch (${batchTracker.opened.toLocaleString()} chests): ${batchTracker.tokens.toLocaleString()} tokens (${batchRate}%).`;
+        const batchRate = ((batchTracker.hits / batchTracker.opened) * 100).toFixed(6);
+        lastBatchSummary.textContent = `Batch (${batchTracker.opened.toLocaleString()} chests): ${batchTracker.hits.toLocaleString()} drops (${batchRate}%).`;
       } else {
-        const batchRate = ((batchTokens / count) * 100).toFixed(1);
-        lastBatchSummary.textContent = `Last batch (${count.toLocaleString()} chests): ${batchTokens.toLocaleString()} tokens (${batchRate}%).`;
-        if (animateVisual) {
-          updateLootVisual(batchTokens > 0, `${batchTokens.toLocaleString()} / ${count.toLocaleString()} Tokens`);
-        }
+        const batchRate = ((batchHits / count) * 100).toFixed(6);
+        lastBatchSummary.textContent = `Batch (${count.toLocaleString()} chests): ${batchHits.toLocaleString()} drops (${batchRate}%).`;
       }
 
       drawChart();
     }
 
-    function setButtonsDisabled(disabled) {
+    function setControlsDisabled(disabled) {
       isAnimating = disabled;
+      tokenChanceBtn.disabled = disabled;
+      goldSkinChanceBtn.disabled = disabled;
       openOneBtn.disabled = disabled;
       openFiftyBtn.disabled = disabled;
       openThousandBtn.disabled = disabled;
       openTenThousandBtn.disabled = disabled;
+      openHundredThousandBtn.disabled = disabled;
+      openMillionBtn.disabled = disabled;
       resetBtn.disabled = disabled;
     }
 
     function animateBatch(count) {
       if (isAnimating) return;
-      setButtonsDisabled(true);
+      setControlsDisabled(true);
 
-      // For 1 chest, play a crisp single-chest animation
       if (count === 1) {
         openChests(1, true);
-        setTimeout(() => setButtonsDisabled(false), 320);
+        activeTimer = setTimeout(() => setControlsDisabled(false), 260);
         return;
       }
 
-      // For 50, 1,000, or 10,000 chests, run animated chunks so the user sees progress & animation
-      const steps = count >= 10000 ? 25 : (count === 1000 ? 20 : 10);
+      const steps = count >= 1000000 ? 40 : (count >= 100000 ? 30 : (count >= 10000 ? 25 : 15));
       const chunkSize = Math.floor(count / steps);
       const remainder = count % steps;
-      const batchTracker = { tokens: 0, opened: 0 };
+      const batchTracker = { hits: 0, opened: 0 };
       let stepIndex = 0;
 
-      const interval = setInterval(() => {
+      lootBadge.innerHTML = `<span class="loot-pill empty">🏴‍☠️ Opening ${count.toLocaleString()} chests...</span>`;
+
+      activeTimer = setInterval(() => {
         stepIndex += 1;
         const thisChunk = chunkSize + (stepIndex === steps ? remainder : 0);
         openChests(thisChunk, false, batchTracker);
 
-        // Visual pulse on the chest
         chestArena.classList.remove("opening", "open");
         void chestArena.offsetWidth;
         chestArena.classList.add("opening", "open");
-        if (stepIndex % 2 === 0) spawnGoldParticles(count >= 10000 ? 6 : 4);
+        if (batchTracker.hits > 0 && stepIndex % 3 === 0) {
+          spawnGoldParticles(5);
+        }
 
         if (stepIndex >= steps) {
-          clearInterval(interval);
-          lootBadge.innerHTML = `<span class="loot-pill token">🏴‍☠️ ${batchTracker.tokens.toLocaleString()} / ${count.toLocaleString()} Tokens!</span>`;
-          setButtonsDisabled(false);
+          clearInterval(activeTimer);
+          activeTimer = null;
+          lootBadge.innerHTML = `<span class="loot-pill token">${activeOption.emoji} ${batchTracker.hits.toLocaleString()} / ${count.toLocaleString()} Drops</span>`;
+          setControlsDisabled(false);
         }
-      }, 45);
+      }, 25);
     }
 
     function resetSimulation() {
-      if (isAnimating) return;
+      if (activeTimer) {
+        clearInterval(activeTimer);
+        clearTimeout(activeTimer);
+        activeTimer = null;
+      }
+      setControlsDisabled(false);
       chestsOpened = 0;
-      tokensFound = 0;
+      hitsFound = 0;
       historyPoints = [];
       totalChestsEl.textContent = "0";
-      totalTokensEl.textContent = "0";
-      observedRateEl.textContent = "0.0%";
+      totalHitsEl.textContent = "0";
+      observedRateEl.textContent = "0.000000%";
       lastBatchSummary.textContent = "Voyage reset. Ready to open chests.";
       chestArena.classList.remove("opening", "open");
       lootBadge.innerHTML = `<span class="loot-pill empty">Ready to unearth loot</span>`;
@@ -651,7 +711,6 @@
     }
 
     function drawChart() {
-      // Handle crisp HiDPI scaling
       const rect = canvas.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
       const targetW = Math.max(300, Math.floor(rect.width * dpr));
@@ -666,7 +725,7 @@
 
       const w = rect.width;
       const h = rect.height;
-      const padLeft = 46;
+      const padLeft = 74;
       const padRight = 18;
       const padTop = 18;
       const padBottom = 34;
@@ -675,13 +734,24 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Horizontal grid lines (0% to 100%)
+      // Adaptive Y-axis max so tiny percentages (0.000128% - 0.000727%) remain clearly visible
+      let maxObservedPct = 0;
+      for (let i = 0; i < historyPoints.length; i++) {
+        if (historyPoints[i].y > maxObservedPct) {
+          maxObservedPct = historyPoints[i].y;
+        }
+      }
+      const yMax = Math.max(activeOption.pct * 2.5, maxObservedPct * 1.25, 0.001);
+
       ctx.font = "11px system-ui, sans-serif";
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
 
-      for (let pct = 0; pct <= 100; pct += 20) {
-        const y = padTop + plotH - (pct / 100) * plotH;
+      const gridSteps = 4;
+      for (let i = 0; i <= gridSteps; i++) {
+        const frac = i / gridSteps;
+        const pctVal = frac * yMax;
+        const y = padTop + plotH - frac * plotH;
         ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -690,7 +760,7 @@
         ctx.stroke();
 
         ctx.fillStyle = "#94a3b8";
-        ctx.fillText(`${pct}%`, padLeft - 8, y);
+        ctx.fillText(`${pctVal.toFixed(6)}%`, padLeft - 8, y);
       }
 
       // Axes
@@ -703,8 +773,7 @@
       ctx.stroke();
 
       // True probability reference line
-      const truePct = trueProbability * 100;
-      const trueY = padTop + plotH - (truePct / 100) * plotH;
+      const trueY = padTop + plotH - Math.min(1, activeOption.pct / yMax) * plotH;
       ctx.save();
       ctx.setLineDash([6, 5]);
       ctx.strokeStyle = "#f5b727";
@@ -716,7 +785,7 @@
       ctx.restore();
 
       // Observed percentage line
-      const maxX = Math.max(20, chestsOpened);
+      const maxX = Math.max(100, chestsOpened);
       if (historyPoints.length > 0) {
         ctx.strokeStyle = "#2dd4bf";
         ctx.lineWidth = 2.4;
@@ -725,7 +794,7 @@
         historyPoints.forEach((pt, index) => {
           const x = padLeft + ((pt.x - 1) / Math.max(1, maxX - 1)) * plotW;
           const clampedX = Math.min(padLeft + plotW, Math.max(padLeft, x));
-          const y = padTop + plotH - (pt.y / 100) * plotH;
+          const y = padTop + plotH - Math.min(1, pt.y / yMax) * plotH;
           if (index === 0) {
             ctx.moveTo(clampedX, y);
           } else {
@@ -742,22 +811,24 @@
       ctx.textBaseline = "top";
       ctx.fillText("1", padLeft, padTop + plotH + 8);
       ctx.fillText(Math.round(maxX / 2).toLocaleString(), padLeft + plotW / 2, padTop + plotH + 8);
-      ctx.fillText(maxX.toLocaleString() + " chests", padLeft + plotW - 18, padTop + plotH + 8);
+      ctx.fillText(maxX.toLocaleString() + " chests", padLeft + plotW - 22, padTop + plotH + 8);
 
       ctx.restore();
     }
 
-    probInput.addEventListener("input", (e) => syncProbability(e.target.value));
-    probSlider.addEventListener("input", (e) => syncProbability(e.target.value));
+    tokenChanceBtn.addEventListener("click", () => selectChanceOption("token"));
+    goldSkinChanceBtn.addEventListener("click", () => selectChanceOption("goldSkin"));
+
     openOneBtn.addEventListener("click", () => animateBatch(1));
     openFiftyBtn.addEventListener("click", () => animateBatch(50));
     openThousandBtn.addEventListener("click", () => animateBatch(1000));
     openTenThousandBtn.addEventListener("click", () => animateBatch(10000));
+    openHundredThousandBtn.addEventListener("click", () => animateBatch(100000));
+    openMillionBtn.addEventListener("click", () => animateBatch(1000000));
     resetBtn.addEventListener("click", resetSimulation);
     window.addEventListener("resize", drawChart);
 
-    // Initial render
-    syncProbability(25);
+    selectChanceOption("token");
   </script>
 </body>
 </html>
